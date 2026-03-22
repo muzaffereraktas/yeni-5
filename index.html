@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WallCraft Ankara | 3D Duvar Sanatı & Mimari Dokular</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@400;700;900&display=swap');
+        
+        body { 
+            margin: 0; padding: 0;
+            background-image: url('24.jpg.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Arka plan aydınlık ayarı */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.75));
+            z-index: -1;
+        }
+
+        .brand-font { font-family: 'Syncopate', sans-serif; text-transform: uppercase; }
+        .gold-text { color: #e5c16b; text-shadow: 0 0 15px rgba(229,193,107,0.4); }
+        .gold-bg { background-color: #e5c16b; color: #000; }
+        .glass { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.1); }
+
+        .project-card { 
+            position: relative; border-radius: 15px; overflow: hidden; 
+            transition: all 0.4s ease; 
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            height: 300px; cursor: pointer;
+        }
+        .project-card:hover { border-color: #e5c16b; box-shadow: 0 0 25px rgba(229,193,107,0.3); }
+        .project-card img { 
+            width: 100%; height: 100%; object-fit: cover; 
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
+        }
+        .project-card:hover img { transform: scale(1.1); }
+        
+        #lightbox {
+            display: none; position: fixed; z-index: 100;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        #lightbox img { max-width: 90%; max-height: 80%; border-radius: 10px; border: 1px solid #e5c16b; }
+        .close-lightbox { position: absolute; top: 30px; right: 40px; font-size: 40px; color: white; cursor: pointer; }
+
+        .hero-title { font-size: clamp(2.5rem, 8vw, 7rem); line-height: 0.9; font-weight: 900; }
+    </style>
+</head>
+<body>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="WallCraft Görsel">
+    </div>
+
+    <nav class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center">
+        <div class="brand-font text-xl text-white">WALL<span class="gold-text">CRAFT</span></div>
+        <div class="hidden md:flex space-x-8 text-[10px] font-bold uppercase tracking-[0.3em]">
+            <a href="#koleksiyon" class="hover:text-gold-text transition text-white">Koleksiyon</a>
+            <a href="#hakkimizda" class="hover:text-gold-text transition text-white">Hakkımızda</a>
+            <a href="#iletisim" class="hover:text-gold-text transition text-white">İletişim</a>
+        </div>
+        <a href="https://wa.me/905552347910" target="_blank" class="gold-bg px-6 py-2 rounded-full font-bold text-[10px] uppercase transition hover:brightness-110">TEKLİF AL</a>
+    </nav>
+
+    <section class="h-screen flex flex-col items-center justify-center text-center px-4 mt-10">
+        <span class="gold-text font-bold tracking-[0.4em] text-xs mb-6 uppercase">Mimari Dokunuş, Sanatsal Derinlik</span>
+        <h1 class="hero-title brand-font text-white italic">duvarda<br><span class="gold-text">devrim</span></h1>
+        <p class="mt-8 text-lg md:text-xl max-w-3xl font-light leading-relaxed text-gray-200 italic">
+            Ankara'nın kalbinde;Geleneksel el işçiliğini, ileri polimer teknolojisi ve doğal minerallerle harmanlayarak 3D kaya dokuları, ay yüzeyi efektleri,sanatsal tasarımlar ve yaşayan mimari yüzeyler inşa ediyoruz. Her projemiz, mekanın ruhuna ve sizin hayal gücünüze göre şekillenen, dünyada eşi olmayan bir sanat eseridir.
+        </p>
+    </section>
+
+    <section id="hakkimizda" class="py-24 bg-black/40 backdrop-blur-md border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative group">
+                <img src="20.jpg.jpg" class="relative rounded-2xl grayscale hover:grayscale-0 transition duration-700 shadow-2xl">
+            </div>
+            <div>
+                <h3 class="brand-font text-3xl text-white mb-6 uppercase italic">Zanaatın <span class="gold-text">Teknik</span> Temelleri</h3>
+                <div class="text-gray-300 space-y-4 font-light leading-relaxed text-sm md:text-base">
+                    <p>
+                        <strong>WallCraft</strong>, estetik anlayışı mühendislik disipliniyle bütünleştiren, yenilikçi ve sonuç odaklı bir tasarım stüdyosudur. Kurucumuz <strong>Muzaffer Eraktaş</strong>, 2011 yılında Hacettepe Üniversitesi Makine Ressamlığı ve Yapı Ressamlığı bölümlerinden mezun olmuş; teknik çizim, yapı detaylandırma ve uygulama bilgisi konularında güçlü bir akademik altyapıya sahiptir.
+                    </p>
+                    <p>
+                        Bu teknik birikimi, 10 yılı aşkın grafiti ve resim tecrübesiyle birleştirerek, sanatı yalnızca görsel bir unsur olmaktan çıkarıp mekânın karakterini belirleyen bir tasarım dili haline getirmektedir.
+                    </p>
+                    <p>
+                        WallCraft olarak; kahve zinciri markaları, belediyeler ve çeşitli kamu kurumlarıyla gerçekleştirdiğimiz projelerde, iç ve dış mekanlara özgünlük, derinlik ve güçlü bir kimlik kazandırıyoruz. Her projede, estetik değerlerin yanı sıra dayanıklılık, uygulama kalitesi ve mekânsal uyum ön planda tutulur.
+                    </p>
+                    <p>
+                        Disiplinler arası yaklaşımımız sayesinde, sanatı teknik doğrulukla buluşturarak kalıcı ve etkileyici yaşam alanları oluşturuyoruz.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="koleksiyon" class="py-20 px-6 max-w-[1400px] mx-auto">
+        <h2 class="brand-font text-3xl text-center mb-16 italic tracking-widest text-white">ÖZEL <span class="gold-text">TASARIMLARIMIZ</span></h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div class="project-card" onclick="openLightbox('1.jpg.jpeg')"><img src="1.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('3.jpg.jpeg')"><img src="3.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('5.jpg.jpeg')"><img src="5.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('6.jpg.jpeg')"><img src="6.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('7.jpg.jpeg')"><img src="7.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('8.jpg.jpeg')"><img src="8.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('11.jpg.jpeg')"><img src="11.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('13.jpg.jpeg')"><img src="13.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('14.jpg.jpeg')"><img src="14.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('16.jpg.jpg')"><img src="16.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('17.jpg.jpg')"><img src="17.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('18.jpg.jpg')"><img src="18.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('19.jpg.jpg')"><img src="19.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('20.jpg.jpg')"><img src="20.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('21.jpg.jpg')"><img src="21.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('22.jpg.jpg')"><img src="22.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('23.jpg.jpg')"><img src="23.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('24.jpg.jpeg')"><img src="24.jpg.jpeg"></div>
+            <div class="project-card" onclick="openLightbox('30.jpg.jpg')"><img src="30.jpg.jpg"></div>
+            <div class="project-card" onclick="openLightbox('31.jpg.jpg')"><img src="31.jpg.jpg"></div>
+        </div>
+    </section>
+
+    <section id="iletisim" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto glass p-10 md:p-20 rounded-[3rem] text-center border border-white/10 shadow-2xl relative">
+            <h2 class="brand-font text-3xl mb-12 uppercase italic text-white">HEMEN ARAYIN</h2>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6 items-center mb-16">
+                <div class="gold-bg px-10 py-5 rounded-2xl w-full md:w-auto shadow-lg transition hover:scale-105">
+                    <h4 class="text-[10px] uppercase tracking-widest mb-1 font-black opacity-70">PHONE</h4>
+                    <p class="text-xl font-bold">0555 234 79 10</p>
+                </div>
+                <div class="gold-bg px-10 py-5 rounded-2xl w-full md:w-auto shadow-lg transition hover:scale-105">
+                    <h4 class="text-[10px] uppercase tracking-widest mb-1 font-black opacity-70">ADRESS</h4>
+                    <p class="text-xl font-bold">Çukurambar, Ankara</p>
+ 
+                </div>
+            </div>
+
+            <a href="https://wa.me/905552347910" target="_blank" class="bg-green-500 hover:bg-green-600 px-12 py-5 rounded-2xl font-bold flex items-center justify-center space-x-4 mx-auto w-fit transition-all hover:scale-105 shadow-xl text-white">
+                <i class="fa-brands fa-whatsapp text-3xl"></i>
+                <span class="uppercase tracking-widest text-sm font-bold">WHATSAPP KEŞİF HATTI</span>
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center opacity-40 text-[10px] tracking-[0.8em] uppercase border-t border-white/5 text-white">
+        WallCraft Ankara © 2026 | Muzaffer Eraktaş
+    </footer>
+
+    <script>
+        function openLightbox(imgSrc) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
